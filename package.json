@@ -1,0 +1,26 @@
+{
+  "name": "mem",
+  "version": "1.0.0",
+  "type": "module",
+  "bin": {
+    "mem": "src/cli.ts"
+  },
+  "scripts": {
+    "dev": "bun src/cli.ts",
+    "test": "bun test",
+    "build": "bun build --compile src/cli.ts --outfile dist/mem",
+    "install:bin": "bun run build && cp dist/mem ~/.local/bin/mem && echo 'Installed mem to ~/.local/bin/mem'",
+    "install:skill": "mkdir -p ~/.pi/agent/skills/mem && cp SKILL.md ~/.pi/agent/skills/mem/ && echo 'Installed skill to ~/.pi/agent/skills/mem'",
+    "install:all": "bun run install:bin && bun run install:skill"
+  },
+  "dependencies": {
+    "date-fns": "^4.1.0",
+    "nanoid": "^5.1.6"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
