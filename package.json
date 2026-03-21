@@ -1,17 +1,30 @@
 {
-  "name": "mem",
+  "name": "@runablehq/mem",
   "version": "1.0.0",
   "type": "module",
+  "description": "Agent memory store — remember, recall, forget with full-text search",
+  "keywords": [
+    "memory",
+    "agent",
+    "cli",
+    "sqlite",
+    "fts",
+    "search",
+    "knowledge-base"
+  ],
   "bin": {
-    "mem": "src/cli.ts"
+    "mem": "dist/mem"
   },
+  "files": [
+    "dist",
+    "skill",
+    "README.md"
+  ],
   "scripts": {
     "dev": "bun src/cli.ts",
     "test": "bun test",
     "build": "bun build --compile src/cli.ts --outfile dist/mem",
-    "install:bin": "bun run build && cp dist/mem ~/.local/bin/mem && echo 'Installed mem to ~/.local/bin/mem'",
-    "install:skill": "mkdir -p ~/.pi/agent/skills/mem && cp SKILL.md ~/.pi/agent/skills/mem/ && echo 'Installed skill to ~/.pi/agent/skills/mem'",
-    "install:all": "bun run install:bin && bun run install:skill"
+    "prepublishOnly": "bun run build"
   },
   "dependencies": {
     "date-fns": "^4.1.0",
