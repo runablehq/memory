@@ -225,13 +225,13 @@ function recall(args: ParsedArgs): void {
   db.close();
 }
 
-function forget(args: ParsedArgs): void {
+async function forget(args: ParsedArgs): Promise<void> {
   // Support reading IDs from stdin for bulk delete
   const ids = args.positionals;
 
   if (ids.length === 0 && !process.stdin.isTTY) {
     // Read IDs from stdin (one per line)
-    const input = Buffer.from(Bun.stdin.stream() as any).toString("utf-8").trim();
+    const input = await readStdin();
     if (input) ids.push(...input.split("\n").map((s) => s.trim()).filter(Boolean));
   }
 
